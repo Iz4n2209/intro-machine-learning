@@ -20,12 +20,16 @@ Colección de notebooks que cubren los problemas clásicos del aprendizaje autom
 - Los modelos lineales y SVR quedan en R² ≈ 0.6; **Gradient Boosting alcanza R² = 0.90** en test (MAE ≈ 3.6 MPa), porque captura la relación no lineal entre ingredientes.
 - El error crece en resistencias altas, donde hay menos datos.
 
+<img src="assets/hormigon_real_vs_predicho.png" width="450" alt="Resistencia real frente a predicha con Gradient Boosting">
+
 **Clustering (clientes de un centro comercial)**
 - El método del codo da **k = 5** y K-Means separa los perfiles de ingresos/gasto de forma clara (por ejemplo, clientes de ingresos altos y gasto bajo, la mayor oportunidad de negocio).
 - DBSCAN (`eps = 0.35`, `min_samples = 5`, elegido por coeficiente de silueta) da una segmentación similar y marca los clientes atípicos como ruido, pero es mucho más sensible a sus hiperparámetros.
 
+<img src="assets/clientes_kmeans.png" width="560" alt="Los cinco grupos de clientes encontrados con K-Means">
+
 **Reglas de asociación (supermercado)**
-- Con `min_support = 0.02` se obtienen 114 itemsets frecuentes; Apriori y H-Mine devuelven lo mismo, pero H-Mine es más rápido (≈0.12 s frente a ≈0.45 s).
+- Con `min_support = 0.02` se obtienen 122 itemsets frecuentes entre 169 productos; Apriori y H-Mine devuelven lo mismo, pero H-Mine es unas 3 veces más rápido (≈0.01 s frente a ≈0.03 s).
 - Las reglas de mayor *lift* giran en torno a verduras y fruta (p. ej. `root vegetables → whole milk, other vegetables`).
 
 **Sentimiento en IMDB (MLP)**
@@ -35,6 +39,8 @@ Colección de notebooks que cubren los problemas clásicos del aprendizaje autom
 **Eliminación de ruido (autoencoder convolucional en MNIST)**
 - Autoencoder de 12.193 parámetros (encoder `Conv2D`+`MaxPooling2D`, decoder `Conv2D`+`UpSampling2D`) entrenado 10 épocas con `binary_crossentropy`; la pérdida de validación baja de 0.159 a 0.110 y las reconstrucciones recuperan dígitos claros a partir de imágenes muy ruidosas.
 - Contraste entre ambos: en el MLP la etiqueta de clase es la señal de supervisión; en el autoencoder lo es la propia imagen limpia, y su evaluación es más visual que numérica.
+
+<img src="assets/autoencoder_mnist.png" width="640" alt="Dígitos originales, con ruido y reconstruidos por el autoencoder">
 
 ## Datos
 
