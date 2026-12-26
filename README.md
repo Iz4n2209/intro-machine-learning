@@ -1,5 +1,9 @@
 # Introducción al Machine Learning y Deep Learning
 
+<p align="center">
+  <img src="assets/cabecera.gif" width="720" alt="Resultados del proyecto: clientes agrupados, dígitos antes y después de eliminar el ruido, y predicción de la resistencia del hormigón">
+</p>
+
 Colección de notebooks que cubren los problemas clásicos del aprendizaje automático, cada uno con su análisis exploratorio, preprocesado, comparación de modelos y discusión de resultados.
 
 ## Contenido
